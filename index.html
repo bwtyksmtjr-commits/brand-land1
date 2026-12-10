@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Land | برند لاند - علامتك بلمسة احترافية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #0A2540; --secondary: #C9A227; --accent: #00C2A8;
+      --white: #FFFFFF; --light-bg: #F5F7FA; --text: #1a1a1a;
+      --text-muted: #666; --border: #e0e4e8; --danger: #e74c3c;
+      --font-ar: 'Cairo', sans-serif; --transition: all 0.3s ease;
+    }
+    [data-theme="dark"] { --white: #0f1720; --light-bg: #141e2b; --text: #e8ecf1; --text-muted: #a0aab5; --border: #24303f; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: var(--font-ar); background: var(--light-bg); color: var(--text); line-height: 1.7; transition: var(--transition); }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Header & Nav */
+    .topbar { background: var(--primary); color: #fff; padding: 0.5rem 0; font-size: 0.85rem; }
+    .topbar .container { display: flex; justify-content: space-between; }
+    .header { background: var(--white); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+    .logo-mark { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
+    .nav-menu { display: flex; gap: 1.5rem; list-style: none; font-weight: 600; }
+    .nav-menu a:hover { color: var(--secondary); }
+    .nav-actions { display: flex; gap: 0.5rem; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--light-bg); color: var(--primary); display: grid; place-items: center; position: relative; }
+    .icon-btn:hover { background: var(--primary); color: #fff; }
+    .cart-badge { position: absolute; top: -5px; right: -5px; background: var(--secondary); color: var(--primary); width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; }
+
+    /* Hero & Sections */
+    .hero { background: linear-gradient(135deg, var(--primary), #14395c); color: #fff; padding: 4rem 0; text-align: center; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero span { color: var(--secondary); }
+    .btn { padding: 0.8rem 1.8rem; border-radius: 8px; font-weight: 700; display: inline-block; transition: var(--transition); }
+    .btn-secondary { background: var(--secondary); color: var(--primary); }
+    .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(201,162,39,0.4); }
+    
+    .section-title { text-align: center; font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
+    
+    /* Products Grid */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .product-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: var(--transition); }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    .product-img { width: 100%; height: 200px; object-fit: cover; }
+    .product-info { padding: 1rem; }
+    .product-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .product-price { color: var(--secondary); font-weight: 800; font-size: 1.2rem; }
+    .add-btn { width: 100%; background: var(--primary); color: #fff; padding: 0.5rem; border-radius: 6px; margin-top: 1rem; transition: var(--transition); }
+    .add-btn:hover { background: var(--secondary); color: var(--primary); }
+
+    /* Admin Link in Footer */
+    .footer { background: var(--primary); color: #fff; text-align: center; padding: 2rem 0; margin-top: 3rem; }
+    .admin-link { color: var(--secondary); font-size: 0.9rem; text-decoration: underline; margin-top: 1rem; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span>شحن مجاني للطلبات فوق 200 ريال</span>
+      <a href="#" onclick="toggleTheme()">🌙 الوضع الليلي</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo"><div class="logo-mark">B</div> Brand Land</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="#">المنتجات</a></li>
+        <li><a href="#">العروض</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="icon-btn"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartBadge">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>علامتك <span>بلمسة احترافية</span> تليق بك</h1>
+      <p style="margin-bottom: 2rem;">اكتشف أحدث المنتجات والعلامات التجارية المميزة</p>
+      <a href="#products" class="btn btn-secondary">تسوق الآن <i class="fas fa-arrow-down"></i></a>
+    </div>
+  </section>
+
+  <div class="container" id="products">
+    <h2 class="section-title">المنتجات الأكثر مبيعاً</h2>
+    <div class="products-grid" id="storeProducts">
+      <!-- سيتم تحميل المنتجات هنا تلقائياً -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <h2>Brand Land</h2>
+      <p>جميع الحقوق محفوظة &copy; 2025</p>
+      <!-- رابط لوحة التحكم -->
+      <a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> دخول لوحة التحكم (للمدير)</a>
+    </div>
+  </footer>
+
+  <script>
+    // تفعيل الوضع الليلي
+    function toggleTheme() {
+      const body = document.documentElement;
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    }
+
+    // المنتجات الافتراضية (في حال لم يتم إضافة منتجات من لوحة التحكم)
+    const defaultProducts = [
+      { id: 1, name: 'ساعة ذكية Apple Watch', price: 1599, image: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=600' },
+      { id: 2, name: 'سماعات AirPods Pro', price: 899, image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600' },
+      { id: 3, name: 'عطر Oud Wood', price: 1250, image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600' },
+      { id: 4, name: 'حذاء Nike Air Max', price: 550, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600' }
+    ];
+
+    // جلب المنتجات من الذاكرة (لوحة التحكم)
+    let products = JSON.parse(localStorage.getItem('brandland_products'));
+    if (!products || products.length === 0) {
+      products = defaultProducts;
+      localStorage.setItem('brandland_products', JSON.stringify(products));
+    }
+
+    // دالة عرض المنتجات
+    function renderProducts() {
+      const container = document.getElementById('storeProducts');
+      container.innerHTML = products.map(p => `
+        <div class="product-card">
+          <img src="${p.image}" alt="${p.name}" class="product-img" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+          <div class="product-info">
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-price">${p.price} ر.س</div>
+            <button class="add-btn" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // السلة
+    let cart = JSON.parse(localStorage.getItem('brandland_cart') || '[]');
+    
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      localStorage.setItem('brandland_cart', JSON.stringify(cart));
+      updateBadge();
+      alert('تمت إضافة المنتج للسلة بنجاح!');
+    }
+
+    function updateBadge() {
+      document.getElementById('cartBadge').textContent = cart.length;
+    }
+
+    // تشغيل عند فتح الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateBadge();
+    });
+  </script>
+</body>
+</html>
