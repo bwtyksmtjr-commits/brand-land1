@@ -20,51 +20,36 @@
       </ul>
       <div class="nav-icons">
         <a href="admin.html" class="icon-btn" title="لوحة التحكم"><i class="fas fa-lock"></i></a>
-        <a href="#" class="icon-btn" onclick="openCart()"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+        <a href="checkout.html" class="icon-btn" title="السلة وإتمام الطلب">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" id="cartCount">0</span>
+        </a>
       </div>
     </div>
   </header>
 
   <div class="container">
     <h2 class="section-title" id="categories">تصفح الأقسام</h2>
-    <div class="categories-grid" id="catContainer">
-      <!-- سيتم تحميل الأقسام -->
-    </div>
+    <div class="categories-grid" id="catContainer"></div>
 
     <h2 class="section-title" id="products">أحدث المنتجات</h2>
-    <div class="products-grid" id="prodContainer">
-      <!-- سيتم تحميل المنتجات -->
-    </div>
-  </div>
-
-  <!-- نافذة السلة والدفع -->
-  <div id="cartModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; padding:2rem;">
-    <div style="background:var(--white); max-width:500px; margin:0 auto; border-radius:var(--radius); padding:2rem; max-height:90vh; overflow-y:auto;">
-      <h2 style="margin-bottom:1rem; color:var(--primary);">سلة التسوق</h2>
-      <div id="cartItems" style="margin-bottom:1.5rem;"></div>
-      <h3 style="text-align:left; margin-bottom:1.5rem; color:var(--secondary);">الإجمالي: <span id="cartTotal">0</span> ر.س</h3>
-      
-      <form id="checkoutForm" onsubmit="submitOrder(event)">
-        <h3 style="margin-bottom:1rem;">بيانات التوصيل</h3>
-        <div class="form-group"><input type="text" id="cName" class="form-control" placeholder="الاسم بالكامل" required></div>
-        <div class="form-group"><input type="tel" id="cPhone" class="form-control" placeholder="رقم الجوال" required></div>
-        <div class="form-group"><textarea id="cAddress" class="form-control" placeholder="العنوان بالتفصيل" required></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">تأكيد الطلب (<span id="checkoutTotal">0</span> ر.س)</button>
-        <button type="button" class="btn btn-danger" style="width:100%; margin-top:0.5rem;" onclick="closeCart()">إلغاء</button>
-      </form>
-    </div>
+    <div class="products-grid" id="prodContainer"></div>
   </div>
 
   <footer class="footer">
     <div class="container">
       <h2>Brand Land</h2>
       <p>جميع الحقوق محفوظة &copy; 2025</p>
-      <a href="admin.html" style="margin-top:1rem; display:inline-block;"><i class="fas fa-lock"></i> دخول الإدارة</a>
+      <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+        <a href="checkout.html"><i class="fas fa-credit-card"></i> إتمام الطلب</a>
+        <a href="track.html"><i class="fas fa-truck"></i> تتبع الطلب</a>
+        <a href="admin.html"><i class="fas fa-lock"></i> دخول الإدارة</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    // --- جلب البيانات من التخزين المحلي ---
+    // الأقسام والمنتجات الافتراضية
     let categories = JSON.parse(localStorage.getItem('bl_categories')) || [
       { id: 1, name: 'إلكترونيات', icon: 'fa-laptop' },
       { id: 2, name: 'أزياء', icon: 'fa-shirt' },
@@ -79,11 +64,9 @@
     localStorage.setItem('bl_categories', JSON.stringify(categories));
     localStorage.setItem('bl_products', JSON.stringify(products));
 
-    let cart = [];
+    let cart = JSON.parse(localStorage.getItem('bl_cart')) || [];
 
-    // --- عرض الأقسام والمنتجات ---
     function renderStore() {
-      // الأقسام
       document.getElementById('catContainer').innerHTML = categories.map(c => `
         <div class="cat-card">
           <i class="fas ${c.icon} cat-icon"></i>
@@ -91,7 +74,6 @@
         </div>
       `).join('');
 
-      // المنتجات
       document.getElementById('prodContainer').innerHTML = products.map(p => {
         const cat = categories.find(c => c.id == p.catId);
         return `
@@ -108,79 +90,24 @@
       }).join('');
     }
 
-    // --- منطق السلة ---
     function addToCart(id) {
       const product = products.find(p => p.id === id);
       const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push({ ...product, qty: 1 });
-      }
+      if (existing) { existing.qty++; } else { cart.push({ ...product, qty: 1 }); }
       updateCartUI();
-      alert('تمت الإضافة للسلة!');
+      alert('تمت الإضافة للسلة! يمكنك إتمام الطلب من أيقونة السلة بالأعلى.');
     }
 
     function updateCartUI() {
       document.getElementById('cartCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
-      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      document.getElementById('cartTotal').innerText = total;
-      document.getElementById('checkoutTotal').innerText = total;
-
-      document.getElementById('cartItems').innerHTML = cart.length === 0 ? '<p>السلة فارغة</p>' : cart.map(item => `
-        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; border-bottom:1px solid #eee; padding-bottom:0.5rem;">
-          <span>${item.name} (x${item.qty})</span>
-          <strong>${item.price * item.qty} ر.س</strong>
-        </div>
-      `).join('');
+      // حفظ السلة في الذاكرة
+      localStorage.setItem('bl_cart', JSON.stringify(cart));
     }
 
-    function openCart() {
-      document.getElementById('cartModal').style.display = 'block';
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStore();
       updateCartUI();
-    }
-
-    function closeCart() {
-      document.getElementById('cartModal').style.display = 'none';
-    }
-
-    // --- إتمام الطلب ---
-    function submitOrder(e) {
-      e.preventDefault();
-      if (cart.length === 0) return alert('السلة فارغة!');
-
-      // جلب الطلبات السابقة أو إنشاء مصفوفة جديدة
-      let orders = JSON.parse(localStorage.getItem('bl_orders')) || [];
-      
-      // توليد رقم طلب (يبدأ من 1000)
-      const orderId = orders.length > 0 ? Math.max(...orders.map(o => o.id)) + 1 : 1001;
-
-      const newOrder = {
-        id: orderId,
-        customer: document.getElementById('cName').value,
-        phone: document.getElementById('cPhone').value,
-        address: document.getElementById('cAddress').value,
-        items: cart,
-        total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0),
-        status: 'قيد التجهيز', // قيد التجهيز، تم الشحن، تم التوصيل
-        date: new Date().toLocaleDateString('ar-EG')
-      };
-
-      orders.push(newOrder);
-      localStorage.setItem('bl_orders', JSON.stringify(orders));
-
-      // إفراغ السلة
-      cart = [];
-      updateCartUI();
-      closeCart();
-      document.getElementById('checkoutForm').reset();
-
-      // إشعار العميل برقم الطلب
-      alert(`تم استلام طلبك بنجاح! 🎉\nرقم طلبك هو: #${orderId}\nيمكنك تتبع طلبك من صفحة "تتبع الطلب".`);
-    }
-
-    // تشغيل المتجر
-    document.addEventListener('DOMContentLoaded', renderStore);
+    });
   </script>
 </body>
 </html>
