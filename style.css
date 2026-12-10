@@ -88,3 +88,6 @@ tr:hover { background: #fafafa; }
   #print-section { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
   .no-print { display: none !important; }
 }
+@media (max-width: 768px) {
+  .checkout-layout { grid-template-columns: 1fr !important; }
+}
